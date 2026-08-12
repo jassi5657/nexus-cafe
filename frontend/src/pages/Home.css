@@ -1,0 +1,55 @@
+.featured-games {
+  padding-bottom: 60px;
+}
+
+.featured-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.featured-header .section-title {
+  margin-bottom: 0;
+}
+
+.nostalgia-sub {
+  margin-top: 10px;
+  margin-bottom: 0;
+  max-width: 480px;
+}
+
+.nostalgia-games {
+  padding-top: 20px;
+}
+
+.cta-band {
+  background: linear-gradient(135deg, rgba(0, 234, 255, 0.08), rgba(170, 59, 255, 0.08));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cta-band-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cta-sub {
+  margin-bottom: 0;
+}
+
+.cta-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .featured-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

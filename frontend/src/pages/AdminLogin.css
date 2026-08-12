@@ -1,0 +1,30 @@
+.admin-login-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.admin-login-inner {
+  display: flex;
+  justify-content: center;
+}
+
+.admin-login-form {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-login-form .section-title {
+  margin-bottom: 4px;
+}
+
+.admin-login-form .section-sub {
+  margin-bottom: 8px;
+}

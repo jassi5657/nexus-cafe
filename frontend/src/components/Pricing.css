@@ -1,0 +1,128 @@
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.pricing-card-wrap {
+  height: 100%;
+}
+
+.pricing-card {
+  position: relative;
+  height: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-6px);
+}
+
+.pricing-card-popular {
+  border-color: rgba(0, 234, 255, 0.5);
+  background: linear-gradient(160deg, var(--bg-card), rgba(0, 234, 255, 0.06));
+  box-shadow: 0 0 40px rgba(0, 234, 255, 0.15);
+  transform: scale(1.03);
+}
+
+.pricing-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  color: #04040a;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(0, 234, 255, 0.5);
+}
+
+.pricing-players {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--neon-purple);
+  margin-bottom: 6px;
+}
+
+.pricing-name {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.pricing-price {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.pricing-currency {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--neon-cyan);
+  margin-top: 6px;
+}
+
+.pricing-amount {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pricing-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+.pricing-features li {
+  font-size: 14px;
+  padding-left: 20px;
+  position: relative;
+  color: var(--text-dim);
+}
+
+.pricing-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--neon-green);
+  font-weight: 700;
+}
+
+.pricing-btn {
+  width: 100%;
+}
+
+.pricing-note {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  .pricing-card-popular {
+    transform: none;
+  }
+}

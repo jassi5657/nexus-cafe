@@ -1,0 +1,291 @@
+.book-page {
+  padding-top: 72px;
+}
+
+.book-inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.book-intro {
+  position: sticky;
+  top: 110px;
+}
+
+.book-plan-summary {
+  margin-top: 32px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.book-plan-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--neon-purple);
+  margin-bottom: 8px;
+}
+
+.book-plan-price {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--neon-cyan);
+}
+
+.book-plan-price span {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.book-plan-nostalgia-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--neon-green);
+}
+
+.book-plan-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  padding: 0;
+}
+
+.book-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.book-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.book-field > span,
+.book-field legend {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  padding: 0;
+}
+
+.book-field input,
+.book-field select,
+.book-field textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+  color-scheme: dark;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.book-field input::placeholder,
+.book-field textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+
+.book-field input:hover,
+.book-field select:hover,
+.book-field textarea:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.book-field input:focus,
+.book-field select:focus,
+.book-field textarea:focus {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 234, 255, 0.25);
+}
+
+.book-field select option {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.book-field input[type='file']::file-selector-button {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  color: #04040a;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin-right: 12px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.book-platform-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.book-platform-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.book-platform-chip:hover {
+  border-color: rgba(0, 234, 255, 0.5);
+}
+
+.book-platform-chip input {
+  display: none;
+}
+
+.book-platform-chip.active {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  border-color: transparent;
+  color: #04040a;
+}
+
+.book-platform-chip.disabled {
+  cursor: not-allowed;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+  opacity: 0.6;
+}
+
+.book-chip-soon {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 43, 214, 0.15);
+  color: var(--neon-pink);
+  letter-spacing: 0.5px;
+}
+
+.book-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.book-slot {
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.book-slot:hover:not(.disabled) {
+  border-color: rgba(0, 234, 255, 0.5);
+}
+
+.book-slot.selected {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  border-color: transparent;
+  color: #04040a;
+}
+
+.book-slot.disabled {
+  cursor: not-allowed;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.book-slot-status {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.book-error {
+  color: var(--neon-pink);
+  font-size: 14px;
+}
+
+.book-submit {
+  margin-top: 8px;
+}
+
+.book-confirm {
+  max-width: 560px;
+}
+
+.book-summary-card {
+  margin: 32px 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 24px;
+}
+
+.book-summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text-dim);
+}
+
+.book-summary-row span:last-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.book-summary-row:last-child {
+  border-bottom: none;
+}
+
+.book-summary-total span {
+  color: var(--neon-cyan) !important;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .book-inner {
+    grid-template-columns: 1fr;
+  }
+  .book-intro {
+    position: static;
+  }
+  .book-field-row {
+    grid-template-columns: 1fr;
+  }
+}

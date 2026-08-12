@@ -1,0 +1,118 @@
+.games-hero {
+  padding: 72px 0 40px;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 234, 255, 0.08), transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.games-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.games-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.games-filter-btn {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.games-filter-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--text);
+}
+
+.games-filter-btn.active {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  border-color: transparent;
+  color: #04040a;
+  box-shadow: 0 0 16px rgba(0, 234, 255, 0.35);
+}
+
+.games-controls-tags {
+  margin-top: 14px;
+}
+
+.games-filter-btn-tag {
+  padding: 7px 16px;
+  font-size: 11px;
+}
+
+.games-search {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  min-width: 220px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.games-search::placeholder {
+  color: var(--text-dim);
+}
+
+.games-search:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 234, 255, 0.25);
+}
+
+.games-grid-section {
+  padding: 56px 24px 100px;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.games-empty {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 80px 0;
+  font-size: 18px;
+}
+
+@media (max-width: 1080px) {
+  .games-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .games-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .games-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .games-search {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}
