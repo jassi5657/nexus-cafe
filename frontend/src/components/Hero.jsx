@@ -37,9 +37,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          There isn't another gaming cafe within a <strong>25&nbsp;km radius</strong> of Banga —
-          which makes us the closest, and the best, place to play PS4, PS5 and high-end
-          gaming PCs loaded with the latest AAA titles.
+          Banga's gaming community hub — come play, compete and hang out with players who
+          love the same games you do, on PS4, PS5 and high-end gaming PCs loaded with the
+          latest AAA titles.
         </motion.p>
 
         <motion.div
@@ -68,12 +68,12 @@ export default function Hero() {
           </div>
           <div className="hero-stat-divider" />
           <div className="hero-stat">
-            <span className="hero-stat-num gradient-text">25km</span>
-            <span className="hero-stat-label">Zero Competition Radius</span>
+            <span className="hero-stat-num gradient-text">3</span>
+            <span className="hero-stat-label">Platforms to Choose From</span>
           </div>
           <div className="hero-stat-divider" />
           <div className="hero-stat">
-            <span className="hero-stat-num gradient-text">16+</span>
+            <span className="hero-stat-num gradient-text">20+</span>
             <span className="hero-stat-label">AAA Titles &amp; Growing</span>
           </div>
         </motion.div>

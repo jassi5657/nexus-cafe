@@ -75,8 +75,8 @@ export default function Home() {
             <div>
               <h2 className="section-title">Ready to level up?</h2>
               <p className="section-sub cta-sub">
-                Grab a seat at Banga's first and only gaming cafe within 25km. Walk-ins welcome,
-                seats go fast on weekends.
+                Grab a seat at Banga's gaming community hub. Walk-ins welcome, seats go fast
+                on weekends.
               </p>
             </div>
           </Reveal>

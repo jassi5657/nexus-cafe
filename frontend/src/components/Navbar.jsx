@@ -1,18 +1,27 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import './Navbar.css'
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/games', label: 'Games' },
-  { to: '/#consoles', label: 'Consoles' },
-  { to: '/#pricing', label: 'Pricing' },
+  { to: '/#consoles', label: 'Consoles', hash: '#consoles' },
+  { to: '/#pricing', label: 'Pricing', hash: '#pricing' },
 ]
+
+// NavLink's built-in isActive only checks pathname, so hash links like
+// "/#consoles" would stay "active" anywhere on "/" (e.g. the hero section).
+function isLinkActive(link, location) {
+  if (link.hash) return location.pathname === '/' && location.hash === link.hash
+  if (link.end) return location.pathname === '/' && !location.hash
+  return location.pathname === link.to || location.pathname.startsWith(`${link.to}/`)
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -36,7 +45,7 @@ export default function Navbar() {
               key={link.label}
               to={link.to}
               end={link.end}
-              className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
+              className={() => `navbar-link ${isLinkActive(link, location) ? 'active' : ''}`}
             >
               {link.label}
             </NavLink>
@@ -72,7 +81,9 @@ export default function Navbar() {
                 key={link.label}
                 to={link.to}
                 end={link.end}
-                className="navbar-mobile-link"
+                className={() =>
+                  `navbar-mobile-link ${isLinkActive(link, location) ? 'active' : ''}`
+                }
                 onClick={() => setOpen(false)}
               >
                 {link.label}
