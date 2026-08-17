@@ -31,14 +31,14 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Visit Us</h4>
           <p>📍 Bharo Mazara, Banga, Punjab</p>
-          <p>🕒 11:00 AM – 11:00 PM, All Days</p>
+          <p>🕒 10:00 AM – 7:00 PM, All Days</p>
           <p>📞 +91 7009742487</p>
         </div>
       </div>
 
       <div className="container footer-bottom">
         <p>© {year} NEXUS Gaming Cafe, Banga. All rights reserved.</p>
-        <p className="footer-signature">First &amp; only gaming cafe within 25km of Banga.</p>
+        <p className="footer-signature">First &amp; only gaming cafe in Banga.</p>
       </div>
     </footer>
   )

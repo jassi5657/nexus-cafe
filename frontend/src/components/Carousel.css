@@ -55,8 +55,15 @@
 }
 
 @media (max-width: 720px) {
+  .carousel-track {
+    gap: 16px;
+    padding-left: 16vw;
+    padding-right: 16vw;
+    scroll-snap-type: x mandatory;
+  }
   .carousel-item {
-    width: 220px;
+    width: 64vw;
+    scroll-snap-align: center;
   }
   .carousel-arrow {
     display: none;
