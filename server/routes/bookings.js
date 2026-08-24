@@ -14,8 +14,8 @@ function validateBooking(body) {
   if (!body.customer_name || !String(body.customer_name).trim()) {
     errors.push('customer_name is required.')
   }
-  if (!body.phone || !/^[0-9+\-\s]{7,20}$/.test(String(body.phone).trim())) {
-    errors.push('A valid phone number is required.')
+  if (!body.phone || !/^[0-9]{10}$/.test(String(body.phone).trim())) {
+    errors.push('A valid 10-digit phone number is required.')
   }
   if (!body.booking_date || Number.isNaN(Date.parse(body.booking_date))) {
     errors.push('A valid booking_date (YYYY-MM-DD) is required.')
@@ -64,7 +64,7 @@ router.get('/availability', async (req, res) => {
 
   const [rows] = await pool.query(
     `SELECT start_time, duration_minutes FROM bookings
-     WHERE booking_date = ? AND platform = ? AND status != 'cancelled'`,
+     WHERE booking_date = ? AND platform = ? AND status = 'confirmed'`,
     [date, platform],
   )
   res.json(rows)
@@ -115,7 +115,7 @@ router.post('/', async (req, res) => {
 
   const [existing] = await pool.query(
     `SELECT start_time, duration_minutes FROM bookings
-     WHERE booking_date = ? AND platform = ? AND status != 'cancelled'`,
+     WHERE booking_date = ? AND platform = ? AND status = 'confirmed'`,
     [booking_date, platform],
   )
   const hasConflict = existing.some((b) =>

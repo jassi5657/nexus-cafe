@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { useAuth } from '../lib/useAuth.js'
+import { useSeo } from '../lib/useSeo.js'
 import './AdminLogin.css'
 
 export default function AdminLogin() {
+  useSeo({ title: 'Admin Login', path: '/admin/login', noindex: true })
   const { isAuthenticated, login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

@@ -23,9 +23,9 @@ export const GENRES = [
 export const GAME_TAGS = ['AAA', 'New', 'Popular', 'Most Played', 'Coming Soon', 'Nostalgia']
 
 export const PLANS = [
-  { id: 'half', label: '30 Minutes · 1 Player', duration: 30, players: 1, price: 100 },
-  { id: 'hour-solo', label: '1 Hour · 1 Player', duration: 60, players: 1, price: 150 },
-  { id: 'hour-duo', label: '1 Hour · 2 Players', duration: 60, players: 2, price: 250 },
+  { id: 'half', label: '30 Minutes · 1 Player', duration: 30, players: 1, price: 70 },
+  { id: 'hour-solo', label: '1 Hour · 1 Player', duration: 60, players: 1, price: 120 },
+  { id: 'hour-duo', label: '1 Hour · 2 Players', duration: 60, players: 2, price: 200 },
 ]
 
 // Nostalgia-tagged games are cheaper for 1-player sessions; 2-player rate is unchanged.

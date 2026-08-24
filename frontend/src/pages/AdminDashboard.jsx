@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/useAuth.js'
+import { useSeo } from '../lib/useSeo.js'
 import GamesManager from '../components/admin/GamesManager.jsx'
 import BookingsManager from '../components/admin/BookingsManager.jsx'
 import ConsolesManager from '../components/admin/ConsolesManager.jsx'
@@ -9,6 +10,7 @@ import './AdminDashboard.css'
 const TABS = ['Games', 'Bookings', 'Consoles']
 
 export default function AdminDashboard() {
+  useSeo({ title: 'Dashboard', path: '/admin', noindex: true })
   const { logout } = useAuth()
   const navigate = useNavigate()
   const [tab, setTab] = useState('Games')

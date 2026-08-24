@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import './GameCard.css'
 
 export default function GameCard({ game }) {
+  const [imageFailed, setImageFailed] = useState(false)
   const bookHref = `/book?game=${encodeURIComponent(game.title)}&platform=${encodeURIComponent(
     game.consoles[0] || 'PS4',
   )}`
@@ -9,8 +11,14 @@ export default function GameCard({ game }) {
   return (
     <div className="game-card">
       <div className="game-card-art" style={{ background: game.gradient }}>
-        {game.image_url ? (
-          <img className="game-card-image" src={game.image_url} alt={game.title} loading="lazy" />
+        {game.image_url && !imageFailed ? (
+          <img
+            className="game-card-image"
+            src={game.image_url}
+            alt={game.title}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
         ) : (
           <span className="game-card-emoji">{game.emoji}</span>
         )}

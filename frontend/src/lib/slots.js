@@ -38,3 +38,10 @@ export function isSlotBusy(slotStart, durationMinutes, busy) {
 export function isSlotPast(slotStart, dateISO, todayISO, nowMinutes) {
   return dateISO === todayISO && toMinutes(slotStart) <= nowMinutes
 }
+
+export function formatTime12h(hhmm) {
+  const [h, m] = String(hhmm).slice(0, 5).split(':').map(Number)
+  const period = h >= 12 ? 'PM' : 'AM'
+  const hour12 = h % 12 || 12
+  return `${hour12}:${String(m).padStart(2, '0')} ${period}`
+}

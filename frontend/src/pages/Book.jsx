@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import { api } from '../lib/api.js'
 import { CONSOLES, PLANS, getPlanPrice } from '../lib/constants.js'
-import { generateSlots, isSlotBusy, isSlotPast } from '../lib/slots.js'
+import { generateSlots, isSlotBusy, isSlotPast, formatTime12h } from '../lib/slots.js'
 import { useGames } from '../lib/useGames.js'
 import { useConsoles, isConsoleAvailable } from '../lib/useConsoles.js'
+import { useSeo } from '../lib/useSeo.js'
 import './Book.css'
 
 function todayISO() {
@@ -14,6 +15,12 @@ function todayISO() {
 }
 
 export default function Book() {
+  useSeo({
+    title: 'Book a Seat',
+    path: '/book',
+    description:
+      "Reserve your gaming seat at NEXUS Gaming Cafe, Banga. Pick a platform, game, plan and time slot — no advance payment needed.",
+  })
   const [searchParams] = useSearchParams()
   const initialPlan = PLANS.find((p) => p.id === searchParams.get('plan')) || PLANS[1]
   const initialPlatform = CONSOLES.includes(searchParams.get('platform'))
@@ -48,17 +55,28 @@ export default function Book() {
   const plan = PLANS.find((p) => p.id === form.planId) || PLANS[0]
   const price = getPlanPrice(plan, selectedGame)
 
+  const latestRequest = useRef(null)
+
   const fetchAvailability = useCallback(() => {
+    const requestedDate = form.booking_date
+    const requestedPlatform = form.platform
+    const requestId = `${requestedDate}|${requestedPlatform}`
+    latestRequest.current = requestId
     return api
-      .getAvailability(form.booking_date, form.platform)
+      .getAvailability(requestedDate, requestedPlatform)
       .then((rows) => {
+        if (latestRequest.current !== requestId) return
         setBusy(rows)
         setAvailabilityError(null)
       })
-      .catch((err) => setAvailabilityError(err.message))
+      .catch((err) => {
+        if (latestRequest.current !== requestId) return
+        setAvailabilityError(err.message)
+      })
   }, [form.booking_date, form.platform])
 
   useEffect(() => {
+    setAvailabilityLoading(true)
     fetchAvailability().finally(() => setAvailabilityLoading(false))
   }, [fetchAvailability])
 
@@ -80,6 +98,8 @@ export default function Book() {
   }
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
+  const updatePhone = (e) =>
+    setForm((f) => ({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 10) }))
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -144,7 +164,7 @@ export default function Book() {
               </div>
               <div className="book-summary-row">
                 <span>Time</span>
-                <span>{confirmation.start_time?.slice(0, 5)}</span>
+                <span>{confirmation.start_time && formatTime12h(confirmation.start_time)}</span>
               </div>
               <div className="book-summary-row">
                 <span>Duration</span>
@@ -201,10 +221,14 @@ export default function Book() {
               <span>Phone Number</span>
               <input
                 type="tel"
+                inputMode="numeric"
+                pattern="[0-9]*"
                 required
+                minLength={10}
+                maxLength={10}
                 value={form.phone}
-                onChange={update('phone')}
-                placeholder="98765 43210"
+                onChange={updatePhone}
+                placeholder="9876543210"
               />
             </label>
 
@@ -296,7 +320,7 @@ export default function Book() {
                           onClick={() => selectSlot(slot)}
                           title={slot.busy ? 'Already booked' : slot.past ? 'Time has passed' : undefined}
                         >
-                          {slot.start} - {slot.end}
+                          {formatTime12h(slot.start)} - {formatTime12h(slot.end)}
                         </button>
                       )
                     })}

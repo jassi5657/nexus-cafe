@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import GameCard from '../components/GameCard.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { useGames } from '../lib/useGames.js'
+import { useSeo } from '../lib/useSeo.js'
 import { CONSOLES, GAME_TAGS } from '../lib/constants.js'
 import './Games.css'
 
@@ -10,6 +11,12 @@ const FILTERS = ['All', ...CONSOLES]
 const TAG_FILTERS = ['All', ...GAME_TAGS]
 
 export default function Games() {
+  useSeo({
+    title: 'Game Library',
+    path: '/games',
+    description:
+      'Browse every game at NEXUS Gaming Cafe, Banga — GTA 5, God of War, Spider-Man, FIFA and more AAA titles on PS4, PS5 and gaming PCs. Filter by platform and book a seat.',
+  })
   const { games, loading, error } = useGames()
   const [filter, setFilter] = useState('All')
   const [tagFilter, setTagFilter] = useState('All')

@@ -5,9 +5,15 @@ import Pricing from '../components/Pricing.jsx'
 import Carousel from '../components/Carousel.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { useGames } from '../lib/useGames.js'
+import { useSeo } from '../lib/useSeo.js'
 import './Home.css'
 
 export default function Home() {
+  useSeo({
+    path: '/',
+    description:
+      "Banga's first gaming cafe. PS4, PS5 (coming soon) and high-end gaming PCs. GTA 5, God of War, Spider-Man and more AAA titles. Book your seat online.",
+  })
   const { games, loading, error } = useGames()
   const featured = games.filter((g) => g.tag !== 'Nostalgia').slice(0, 10)
   const nostalgia = games.filter((g) => g.tag === 'Nostalgia')
