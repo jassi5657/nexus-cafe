@@ -1,6 +1,51 @@
+import {
+  AUTH_EXPIRED_EVENT,
+  TOKENS_REFRESHED_EVENT,
+  clearStoredTokens,
+  getStoredRefreshToken,
+  storeTokens,
+} from './auth-storage.js'
+
 const BASE = '/api'
 
-async function request(path, { method = 'GET', body, token } = {}) {
+let refreshPromise = null
+
+function refreshAccessToken() {
+  const storedRefreshToken = getStoredRefreshToken()
+
+  if (!storedRefreshToken) {
+    clearStoredTokens()
+    window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT))
+    return Promise.resolve(null)
+  }
+
+  if (!refreshPromise) {
+    refreshPromise = fetch(`${BASE}/admin/refresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken: storedRefreshToken }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => null)
+        if (!res.ok) throw new Error(data?.error || 'Session expired.')
+        storeTokens(data.token, data.refreshToken)
+        window.dispatchEvent(new CustomEvent(TOKENS_REFRESHED_EVENT, { detail: { token: data.token } }))
+        return data.token
+      })
+      .catch((err) => {
+        clearStoredTokens()
+        window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT))
+        throw err
+      })
+      .finally(() => {
+        refreshPromise = null
+      })
+  }
+
+  return refreshPromise
+}
+
+async function request(path, { method = 'GET', body, token, skipRefresh = false } = {}) {
   const headers = {}
   if (body) headers['Content-Type'] = 'application/json'
   if (token) headers.Authorization = `Bearer ${token}`
@@ -15,6 +60,11 @@ async function request(path, { method = 'GET', body, token } = {}) {
 
   const data = await res.json().catch(() => null)
 
+  if (res.status === 401 && token && !skipRefresh) {
+    const newToken = await refreshAccessToken().catch(() => null)
+    if (newToken) return request(path, { method, body, token: newToken, skipRefresh: true })
+  }
+
   if (!res.ok) {
     throw new Error(data?.error || `Request failed with status ${res.status}`)
   }
@@ -22,7 +72,7 @@ async function request(path, { method = 'GET', body, token } = {}) {
   return data
 }
 
-async function uploadImage(file, token) {
+async function uploadImage(file, token, skipRefresh = false) {
   const formData = new FormData()
   formData.append('image', file)
 
@@ -33,6 +83,11 @@ async function uploadImage(file, token) {
   })
 
   const data = await res.json().catch(() => null)
+
+  if (res.status === 401 && !skipRefresh) {
+    const newToken = await refreshAccessToken().catch(() => null)
+    if (newToken) return uploadImage(file, newToken, true)
+  }
 
   if (!res.ok) {
     throw new Error(data?.error || `Upload failed with status ${res.status}`)

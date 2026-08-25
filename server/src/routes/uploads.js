@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url'
 import { requireAdmin } from '../middleware/auth.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'games')
+const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads', 'games')
 
 const MIME_EXTENSIONS = {
   'image/png': '.png',

@@ -40,6 +40,10 @@ export default function AdminLogin() {
           <h1 className="section-title">Admin Login</h1>
           <p className="section-sub">Manage games and bookings for NEXUS Gaming Cafe.</p>
 
+          {location.state?.from && (
+            <p className="book-error">Your session has expired. Please sign in again.</p>
+          )}
+
           <label className="book-field">
             <span>Username</span>
             <input
