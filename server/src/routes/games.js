@@ -4,7 +4,7 @@ import { requireAdmin } from '../middleware/auth.js'
 
 const router = Router()
 
-const VALID_CONSOLES = ['PS4', 'PS5', 'PC']
+const VALID_CONSOLES = ['PS4', 'PS5', 'PC', 'PS2']
 
 function slugify(title) {
   return title

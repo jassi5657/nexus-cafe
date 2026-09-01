@@ -64,6 +64,7 @@ export default function BookingsManager() {
                 <th>Plan</th>
                 <th>Platform</th>
                 <th>Game</th>
+                <th>Price</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -79,6 +80,7 @@ export default function BookingsManager() {
                   </td>
                   <td>{b.platform}</td>
                   <td>{b.game_title || '—'}</td>
+                  <td>{b.price != null ? `₹${b.price}` : '—'}</td>
                   <td>
                     <select
                       className={`admin-status-select admin-status-${b.status}`}

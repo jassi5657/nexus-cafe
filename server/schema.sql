@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS bookings (
   players TINYINT NOT NULL DEFAULT 1,
   platform VARCHAR(20) NOT NULL,
   game_title VARCHAR(150) DEFAULT NULL,
+  price INT DEFAULT NULL,
   status ENUM('pending', 'confirmed', 'cancelled') NOT NULL DEFAULT 'pending',
   notes VARCHAR(255) DEFAULT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -37,3 +38,7 @@ CREATE TABLE IF NOT EXISTS consoles (
 );
 
 INSERT IGNORE INTO consoles (id, available) VALUES ('PS4', 1), ('PS5', 0), ('PC', 1);
+
+-- Migration for existing databases created before the `price` column existed.
+-- Safe to skip (will error) if the column has already been added.
+ALTER TABLE bookings ADD COLUMN price INT DEFAULT NULL AFTER game_title;

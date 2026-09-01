@@ -1,4 +1,4 @@
-export const CONSOLES = ['PS4', 'PS5', 'PC']
+export const CONSOLES = ['PS4', 'PS5', 'PC', 'PS2']
 
 export const GENRES = [
   'Open World / Action',

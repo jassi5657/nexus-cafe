@@ -30,6 +30,15 @@ const CONSOLES = [
     specs: ['RTX-class graphics · 165Hz displays', 'Mechanical keyboard & gaming mouse', 'Elden Ring, Cyberpunk 2077 & more'],
     emoji: '🖥️',
   },
+  {
+    id: 'ps2',
+    code: 'PS2',
+    name: 'PS2',
+    full: 'PlayStation 2',
+    direction: 'right',
+    specs: ['Classic retro gaming', 'Dual analog controllers', 'GTA San Andreas, God of War & nostalgia hits'],
+    emoji: '📀',
+  },
 ]
 
 export default function Consoles() {

@@ -5,7 +5,9 @@ import Pricing from '../components/Pricing.jsx'
 import Carousel from '../components/Carousel.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { useGames } from '../lib/useGames.js'
+import { useConsoles, isConsoleAvailable } from '../lib/useConsoles.js'
 import { useSeo } from '../lib/useSeo.js'
+import { CONSOLES } from '../lib/constants.js'
 import './Home.css'
 
 export default function Home() {
@@ -15,8 +17,14 @@ export default function Home() {
       "Banga's first gaming cafe. PS4, PS5 (coming soon) and high-end gaming PCs. GTA 5, God of War, Spider-Man and more AAA titles. Book your seat online.",
   })
   const { games, loading, error } = useGames()
-  const featured = games.filter((g) => g.tag !== 'Nostalgia').slice(0, 10)
+  const { consoles, loading: consolesLoading } = useConsoles()
   const nostalgia = games.filter((g) => g.tag === 'Nostalgia')
+  const byConsole = CONSOLES.filter((c) => consolesLoading || isConsoleAvailable(consoles, c))
+    .map((c) => ({
+      platform: c,
+      items: games.filter((g) => g.consoles.includes(c)),
+    }))
+    .filter((group) => group.items.length > 0)
 
   return (
     <>
@@ -24,25 +32,30 @@ export default function Home() {
 
       <section className="section featured-games">
         <div className="container">
-          <div className="featured-header">
-            <Reveal direction="left">
-              <div>
-                <span className="eyebrow">Game Library</span>
-                <h2 className="section-title">Featured AAA Titles</h2>
-              </div>
-            </Reveal>
-            <Reveal direction="right">
-              <NavLink to="/games" className="btn btn-ghost">
-                View Full List
-              </NavLink>
-            </Reveal>
-          </div>
-        </div>
-        <div className="container">
           {loading && <p className="games-status">Loading games…</p>}
           {error && <p className="games-status games-status-error">Couldn't load games: {error}</p>}
-          {!loading && !error && <Carousel items={featured} />}
         </div>
+
+        {!loading &&
+          !error &&
+          byConsole.map(({ platform, items }) => (
+            <div key={platform} className="container featured-games-group">
+              <div className="featured-header">
+                <Reveal direction="left">
+                  <div>
+                    <span className="eyebrow">Game Library</span>
+                    <h2 className="section-title">{platform} Games</h2>
+                  </div>
+                </Reveal>
+                <Reveal direction="right">
+                  <NavLink to="/games" className="btn btn-ghost">
+                    View Full List
+                  </NavLink>
+                </Reveal>
+              </div>
+              <Carousel items={items} />
+            </div>
+          ))}
       </section>
 
       {!loading && !error && nostalgia.length > 0 && (

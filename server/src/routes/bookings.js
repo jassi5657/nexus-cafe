@@ -1,12 +1,30 @@
 import { Router } from 'express'
 import { pool } from '../db.js'
 import { requireAdmin } from '../middleware/auth.js'
+import { sendBookingNotification } from '../lib/mailer.js'
 
 const router = Router()
 
-const VALID_PLATFORMS = ['PS4', 'PS5', 'PC']
+const VALID_PLATFORMS = ['PS4', 'PS5', 'PC', 'PS2']
 const VALID_DURATIONS = [30, 60]
 const VALID_STATUSES = ['pending', 'confirmed', 'cancelled']
+
+// Mirrors frontend/src/lib/constants.js PLANS/NOSTALGIA_PRICES - kept server-side so price can't be tampered with.
+const PLAN_PRICES = { '30-1': 70, '60-1': 120, '60-2': 200 }
+const NOSTALGIA_PRICES = { '30-1': 50, '60-1': 100 }
+
+async function computePrice(duration_minutes, players, game_title) {
+  const key = `${duration_minutes}-${players}`
+  const basePrice = PLAN_PRICES[key]
+  if (basePrice === undefined) return null
+
+  const [gameRows] = await pool.query('SELECT tag FROM games WHERE title = ? LIMIT 1', [game_title])
+  const tag = gameRows[0]?.tag
+  if (tag === 'Nostalgia' && NOSTALGIA_PRICES[key] !== undefined) {
+    return NOSTALGIA_PRICES[key]
+  }
+  return basePrice
+}
 
 function validateBooking(body) {
   const errors = []
@@ -127,10 +145,13 @@ router.post('/', async (req, res) => {
       .json({ error: 'That time slot is already booked on this platform. Please choose another slot.' })
   }
 
+  const trimmedGameTitle = String(game_title).trim()
+  const price = await computePrice(Number(duration_minutes), Number(players), trimmedGameTitle)
+
   const [result] = await pool.query(
     `INSERT INTO bookings
-      (customer_name, phone, booking_date, start_time, duration_minutes, players, platform, game_title, notes)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      (customer_name, phone, booking_date, start_time, duration_minutes, players, platform, game_title, price, notes)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       String(customer_name).trim(),
       String(phone).trim(),
@@ -139,13 +160,16 @@ router.post('/', async (req, res) => {
       Number(duration_minutes),
       Number(players),
       platform,
-      String(game_title).trim(),
+      trimmedGameTitle,
+      price,
       notes ? String(notes).slice(0, 255) : null,
     ],
   )
 
   const [rows] = await pool.query('SELECT * FROM bookings WHERE id = ?', [result.insertId])
   res.status(201).json(rows[0])
+
+  sendBookingNotification(rows[0])
 })
 
 router.patch('/:id', requireAdmin, async (req, res) => {

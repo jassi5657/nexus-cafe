@@ -82,6 +82,7 @@ export default function Book() {
 
   const now = new Date()
   const nowMinutes = now.getHours() * 60 + now.getMinutes()
+  const isClosedForToday = form.booking_date === today && nowMinutes >= 19 * 60
 
   const slots = generateSlots(plan.duration).map((slot) => ({
     ...slot,
@@ -300,12 +301,15 @@ export default function Book() {
             <div className="book-field">
               <span>Time Slot ({plan.duration} min)</span>
 
-              {availabilityLoading && <p className="book-slot-status">Checking available times…</p>}
-              {availabilityError && (
+              {isClosedForToday && (
+                <p className="book-slot-status">Book your slot tomorrow — we're off after 7 PM.</p>
+              )}
+              {!isClosedForToday && availabilityLoading && <p className="book-slot-status">Checking available times…</p>}
+              {!isClosedForToday && availabilityError && (
                 <p className="book-slot-status book-error">Couldn't load availability: {availabilityError}</p>
               )}
 
-              {!availabilityLoading && !availabilityError && (
+              {!isClosedForToday && !availabilityLoading && !availabilityError && (
                 <>
                   <div className="book-slot-grid">
                     {slots.map((slot) => {
